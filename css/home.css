@@ -1348,3 +1348,116 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   .floating-card-stack { animation: none !important; }
   .wallet.wallet-is-focused { transform: none; }
 }
+
+
+/* Compact feature section with a straight scroll-progress rail. */
+.wallet-feature {
+  min-height: 0 !important;
+  padding: clamp(58px,7vw,88px) var(--page-gutter) !important;
+}
+.wallet-feature-inner {
+  align-items: center;
+  gap: clamp(34px,5vw,76px);
+}
+.wallet-feature-copy > h2 { margin: 18px 0 14px; }
+.feature-intro { line-height: 1.7; }
+.feature-wheel-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 24px;
+  margin-top: 30px;
+}
+.feature-progress {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 2px;
+}
+.feature-progress-track {
+  position: absolute;
+  top: 17px;
+  left: 18px;
+  right: 18px;
+  height: 1px;
+  background: rgba(23,107,255,.2);
+}
+.feature-progress-track::after {
+  content: "";
+  display: block;
+  width: var(--progress,0%);
+  height: 2px;
+  background: #176bff;
+  transition: width .45s ease;
+}
+.feature-progress-point {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 0 25%;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #8b9aaa;
+  text-align: center;
+}
+.feature-progress-point b {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid rgba(23,107,255,.24);
+  border-radius: 50%;
+  background: #f3f7fb;
+  color: #718293;
+  font: 10px var(--font-mono);
+  transition: background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.feature-progress-point small {
+  font: 8px var(--font-mono);
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+.feature-progress-point.is-active b,
+.feature-progress-point.is-complete b {
+  color: #fff;
+  background: #176bff;
+  border-color: #176bff;
+  box-shadow: 0 5px 16px rgba(23,107,255,.2);
+}
+.feature-progress-point.is-active small { color: #29465f; }
+.feature-step-copy { min-height: 104px; }
+.feature-step-copy h3 { margin-top: 8px; }
+.wheel-hint { margin-top: 17px; }
+.wallet-demo-column {
+  min-height: 330px;
+  background: radial-gradient(ellipse at 50% 45%,#fff 0%,#eaf2f9 58%,rgba(234,242,249,0) 100%);
+}
+.wallet-demo-column .app-container { min-height: 250px; }
+.wallet-caption { margin-top: 16px; }
+@media (max-width: 900px) {
+  .wallet-feature { padding: 54px 28px !important; }
+  .wallet-feature-inner { gap: 28px; }
+  .wallet-demo-column { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .wallet-feature { padding: 48px 22px 54px !important; }
+  .wallet-feature-inner { grid-template-columns: 1fr; gap: 18px; }
+  .wallet-feature-copy > h2 { font-size: 44px; }
+  .feature-wheel-stage { margin-top: 25px; gap: 19px; }
+  .feature-progress-track { top: 15px; left: 15px; right: 15px; }
+  .feature-progress-point { gap: 7px; }
+  .feature-progress-point b { width: 31px; height: 31px; font-size: 9px; }
+  .feature-progress-point small { font-size: 6px; }
+  .feature-step-copy { min-height: 90px; }
+  .feature-step-copy h3 { font-size: 18px; }
+  .feature-step-copy p { font-size: 11px; }
+  .wallet-demo-column { display: flex !important; min-height: 260px; }
+  .wallet-demo-column .app-container { min-height: 220px; }
+  .wallet-caption { margin-top: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-progress-track::after,.feature-progress-point b { transition: none; }
+}

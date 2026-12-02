@@ -1,37 +1,39 @@
 /* From Uiverse.io by Juanes200122 - https://uiverse.io/Juanes200122/light-eagle-27
 MIT License, Copyright (c) csemszepp, Juanes200122 (Juan Esteban) */
 
-/* Uiverse geometric pattern — isolated to the homepage hero */
+/* Uiverse geometric pattern — scoped to the homepage hero.
+   The source dimensions are calculated once to keep the original tile geometry
+   while avoiding unsupported multiplication inside CSS calc(). */
 .home-hero-pattern {
   position: absolute;
   inset: 0;
   z-index: 0;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  --pattern-size: 200px;
-  --pattern-dark: #414141;
-  --pattern-mid: #bebebe;
-  --pattern-light: #ffffff;
+  --s: 200px;
+  --c1: #414141;
+  --c2: #bebebe;
+  --c3: #ffffff;
   background:
     repeating-conic-gradient(
       from 30deg,
       #0000 0 120deg,
-      var(--pattern-light) 0 180deg
+      var(--c3) 0 180deg
     )
-    calc(0.5 * var(--pattern-size))
-    calc(0.5 * var(--pattern-size) * 0.577),
+    100px 57.7px,
     repeating-conic-gradient(
       from 30deg,
-      var(--pattern-dark) 0 60deg,
-      var(--pattern-mid) 0 120deg,
-      var(--pattern-light) 0 180deg
+      var(--c1) 0 60deg,
+      var(--c2) 0 120deg,
+      var(--c3) 0 180deg
     );
-  background-size:
-    var(--pattern-size) calc(var(--pattern-size) * 0.577);
+  background-size: 200px 115.4px;
 }
 
 .home-hero .hero-copy,
 .home-hero .hero-bottom {
+  position: relative;
   z-index: 1;
 }
 
@@ -88,10 +90,3 @@ MIT License, Copyright (c) csemszepp, Juanes200122 (Juan Esteban) */
 
 
 
-/* Keep the decorative hero rain moving even when the device requests reduced motion. */
-@media (prefers-reduced-motion: reduce) {
-  .home-hero-pattern::before {
-    animation: home-pattern-flow 45s linear infinite !important;
-    animation-play-state: running !important;
-  }
-}

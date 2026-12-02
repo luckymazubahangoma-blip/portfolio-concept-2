@@ -924,3 +924,210 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
 @media (prefers-reduced-motion: reduce) {
   .floating-card-stack, .floating-card, .floating-card-face::after { animation: none; }
 }
+
+
+/* Real, free-floating 3D payment cards — no enclosing panel or image mask. */
+.freelancer-statement { overflow: hidden; }
+.floating-card-scene {
+  width: min(54vw, 690px);
+  height: auto;
+  aspect-ratio: 1.35;
+  overflow: visible;
+  -webkit-mask-image: none;
+  mask-image: none;
+  perspective: 1500px;
+  opacity: 1;
+}
+.floating-card-stack {
+  --stack-width: min(43vw, 500px);
+  transform: translateY(-5%) rotateX(58deg) rotateZ(-24deg);
+  filter: drop-shadow(0 28px 30px rgba(18,25,33,.2));
+}
+.floating-card {
+  animation-duration: 14s;
+  backface-visibility: visible;
+}
+.floating-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: clamp(12px, 1.5vw, 20px);
+  background: linear-gradient(145deg,#090b0f,#242a33 52%,#080a0d);
+  transform: translateZ(-4px);
+  box-shadow: 0 18px 34px rgba(7,12,20,.38);
+}
+.floating-card-face {
+  border: 1px solid rgba(255,255,255,.48);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255,255,255,.38), transparent 38%),
+    radial-gradient(ellipse at 82% 115%, rgba(130,151,176,.24), transparent 46%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(145deg,#555d68 0%,#171c24 34%,#090c11 66%,#343d49 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.65),
+    inset 0 -2px 0 rgba(0,0,0,.6),
+    inset 0 0 28px rgba(255,255,255,.07),
+    0 22px 45px rgba(10,18,28,.28);
+}
+.floating-card-face::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(165deg,rgba(255,255,255,.2),transparent 22%,transparent 72%,rgba(255,255,255,.08));
+  mix-blend-mode: screen;
+}
+.floating-card-face::after {
+  background: linear-gradient(115deg,transparent 30%,rgba(255,255,255,.05) 42%,rgba(255,255,255,.62) 50%,rgba(255,255,255,.08) 57%,transparent 70%);
+  animation-duration: 9s;
+  filter: blur(1px);
+}
+.floating-card-brand { box-shadow: 0 0 12px rgba(255,255,255,.16); }
+.floating-card-chip {
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.92),rgba(166,174,185,.88) 44%,rgba(76,86,100,.96) 58%,rgba(220,225,231,.9));
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.3);
+}
+.floating-card-number { text-shadow: 0 1px 1px #000,0 -1px 0 rgba(255,255,255,.28); }
+@media (max-width: 900px) {
+  .floating-card-scene { right: -4%; width: 60vw; opacity: 1; }
+  .floating-card-stack { --stack-width: min(48vw,370px); }
+}
+@media (max-width: 600px) {
+  .floating-card-scene { right: -9%; bottom: -1%; width: 96vw; opacity: .96; }
+  .floating-card-stack { --stack-width: min(70vw,310px); }
+}
+
+/* Section four — a calm, product-led close to the homepage story. */
+.closing-overview {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(88px,11vw,150px) var(--page-gutter);
+  color: #eef2f5;
+  background:
+    radial-gradient(ellipse at 80% 20%,rgba(92,110,130,.2),transparent 42%),
+    linear-gradient(135deg,#171c22 0%,#202832 55%,#14191f 100%);
+}
+.closing-overview::before {
+  content: "";
+  position: absolute;
+  width: 540px;
+  height: 540px;
+  right: -230px;
+  top: -280px;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 50%;
+  box-shadow: 0 0 0 55px rgba(255,255,255,.018),0 0 0 110px rgba(255,255,255,.014);
+  pointer-events: none;
+}
+.closing-overview-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100%,1400px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(420px,1.18fr);
+  align-items: center;
+  gap: clamp(48px,8vw,120px);
+}
+.closing-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #aab5c0;
+  font: 9px var(--font-mono);
+  letter-spacing: .15em;
+}
+.closing-kicker span { width: 7px;height:7px;border-radius:50%;background:#b8c4d0;box-shadow:0 0 12px rgba(205,220,235,.5); }
+.closing-overview-copy h2 {
+  margin: 28px 0 22px;
+  color: #f4f6f7;
+  font-size: clamp(48px,6.2vw,82px);
+  line-height: .99;
+  letter-spacing: -.075em;
+}
+.closing-overview-copy h2 em { color: #a8b8c8;font-style:normal; }
+.closing-overview-copy > p:not(.closing-kicker) {
+  max-width: 440px;
+  color: #aab5c0;
+  font-size: 14px;
+  line-height: 1.9;
+}
+.closing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 26px;
+  padding: 15px 19px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 7px;
+  color: #f3f5f7;
+  font-size: 12px;
+  font-weight: 700;
+  background: linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.04));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22),0 12px 30px rgba(0,0,0,.16);
+  transition: transform .25s ease,background .25s ease;
+}
+.closing-link:hover { transform: translateY(-3px);background:rgba(255,255,255,.14); }
+.closing-link span { color:#c7d4e0;font-size:16px; }
+.closing-dashboard {
+  padding: clamp(22px,3vw,38px);
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 22px;
+  background: linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.045));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.2),0 32px 80px rgba(0,0,0,.28);
+  backdrop-filter: blur(18px);
+}
+.closing-dashboard-top,.closing-dashboard-foot,.closing-activity-head,.closing-activity-row {
+  display:flex;align-items:center;justify-content:space-between;
+}
+.closing-dashboard-top > div { display:flex;flex-direction:column;gap:7px; }
+.closing-dashboard-label,.closing-dashboard-status,.closing-dashboard-foot,.closing-activity-head > span {
+  color:#a7b4c1;font:8px var(--font-mono);letter-spacing:.13em;
+}
+.closing-dashboard-top strong { font-size:17px;letter-spacing:-.04em; }
+.closing-dashboard-status { display:flex;align-items:center;gap:7px;font-size:7px; }
+.closing-dashboard-status i { width:6px;height:6px;border-radius:50%;background:#9bc9ad;box-shadow:0 0 10px rgba(155,201,173,.7); }
+.closing-balance {
+  display:flex;flex-direction:column;gap:8px;
+  margin:30px 0 25px;padding:23px 0;
+  border-top:1px solid rgba(255,255,255,.12);
+  border-bottom:1px solid rgba(255,255,255,.12);
+}
+.closing-balance > span,.closing-balance small { color:#a7b4c1;font-size:11px; }
+.closing-balance strong { font-size:clamp(34px,4vw,48px);letter-spacing:-.07em; }
+.closing-balance strong span { color:#a7b4c1;font-size:.55em; }
+.closing-balance small { font-size:9px; }
+.closing-activity-head { margin-bottom:12px; }
+.closing-activity-head strong { font-size:12px; }
+.closing-activity-row { justify-content:flex-start;gap:13px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.08); }
+.closing-activity-icon {
+  display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;
+  border-radius:11px;background:rgba(255,255,255,.09);color:#e4ebf1;font-size:17px;
+}
+.closing-activity-icon--in { background:rgba(154,197,170,.13);color:#b7e1c4; }
+.closing-activity-name { display:flex;flex:1;min-width:0;flex-direction:column;gap:4px; }
+.closing-activity-name b { font-size:11px;font-weight:600; }
+.closing-activity-name small { color:#9eabb7;font-size:9px; }
+.closing-activity-row > strong { font-size:11px;white-space:nowrap; }
+.closing-activity-row .closing-amount-in { color:#b7e1c4; }
+.closing-dashboard-foot { margin-top:20px;color:#8997a4;font-size:7px; }
+@media (max-width: 900px) {
+  .closing-overview-inner { grid-template-columns:1fr;gap:48px;max-width:720px; }
+  .closing-overview-copy h2 { font-size:clamp(50px,9vw,76px); }
+}
+@media (max-width: 600px) {
+  .closing-overview { padding:82px 22px; }
+  .closing-overview-inner { gap:38px; }
+  .closing-dashboard { padding:20px 17px;border-radius:17px; }
+  .closing-dashboard-top strong { font-size:15px; }
+  .closing-dashboard-status { font-size:6px; }
+  .closing-activity-row { gap:9px; }
+  .closing-activity-name b,.closing-activity-row > strong { font-size:10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-card,.floating-card-face::after { animation:none; }
+}

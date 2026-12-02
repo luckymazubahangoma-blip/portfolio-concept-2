@@ -65,7 +65,9 @@ MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem), marsella_3472 (Marse
     300px 281px,300px 281px,300px 281px,
     300px 158px,300px 158px,300px 158px,
     300px 210px,300px 210px,300px 210px;
-  animation: home-pattern-flow 150s linear infinite;
+  animation: home-pattern-flow 45s linear infinite;
+  animation-play-state: running;
+  filter: brightness(1.4) saturate(1.15);
 }
 @keyframes home-pattern-flow {
   0% {
@@ -153,3 +155,12 @@ MIT License, Copyright (c) SelfMadeSystem (SelfMadeSystem), marsella_3472 (Marse
   .intro-foot { gap: 16px; flex-wrap: wrap; line-height: 1.6; }
 }
 
+
+
+/* Keep the decorative hero rain moving even when the device requests reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-pattern::before {
+    animation: home-pattern-flow 45s linear infinite !important;
+    animation-play-state: running !important;
+  }
+}

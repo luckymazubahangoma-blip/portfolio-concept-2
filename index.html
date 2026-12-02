@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/global.css?v=20261202-2">
-  <link rel="stylesheet" href="css/home.css?v=20261202-5">
+  <link rel="stylesheet" href="css/home.css?v=20261202-6">
 </head>
 <body class="home-page">
   <main>
@@ -90,16 +90,12 @@
           <p class="feature-intro">The essentials work better when they work together. Explore a few ways this concept keeps your day-to-day finances feeling simpler.</p>
 
           <div class="feature-wheel-stage">
-            <div class="feature-wheel" aria-hidden="true">
-              <span class="wheel-orbit wheel-orbit--outer"></span>
-              <span class="wheel-orbit wheel-orbit--inner"></span>
-              <div class="wheel-items">
-                <span class="wheel-point wheel-point--one"><b>01</b><small>GET PAID</small></span>
-                <span class="wheel-point wheel-point--two"><b>02</b><small>STAY CLEAR</small></span>
-                <span class="wheel-point wheel-point--three"><b>03</b><small>MOVE FASTER</small></span>
-                <span class="wheel-point wheel-point--four"><b>04</b><small>GROW READY</small></span>
-              </div>
-              <div class="wheel-core"><span>01 / 04</span><strong>In sync.</strong></div>
+            <div class="feature-progress" aria-label="Four ways the platform helps your business">
+              <div class="feature-progress-track" aria-hidden="true"></div>
+              <span class="feature-progress-point is-active"><b>01</b><small>GET PAID</small></span>
+              <span class="feature-progress-point"><b>02</b><small>STAY CLEAR</small></span>
+              <span class="feature-progress-point"><b>03</b><small>MOVE FASTER</small></span>
+              <span class="feature-progress-point"><b>04</b><small>GROW READY</small></span>
             </div>
             <div class="feature-step-copy" aria-live="polite">
               <span class="feature-step-count">01 — GET PAID</span>
@@ -107,19 +103,19 @@
               <p>Give clients a clearer way to pay, while keeping every incoming payment easy to follow.</p>
             </div>
           </div>
-          <p class="wheel-hint">SCROLL TO EXPLORE THE FOUR POINTS <span aria-hidden="true">↓</span></p>
+          <p class="wheel-hint">SCROLL TO MOVE THROUGH THE FOUR POINTS <span aria-hidden="true">↓</span></p>
         </div>
 
         <!-- From Uiverse.io by byllzz - https://uiverse.io/byllzz/rude-bat-50
         MIT License, Copyright (c) byllzz (Bilal Malik) -->
         <div class="wallet-demo-column">
           <div class="app-container">
-            <div class="wallet" tabindex="0" role="group" aria-label="Animated wallet preview showing a rotating reveal of card details and the total balance.">
+            <div class="wallet" tabindex="0" role="group" aria-label="Animated wallet preview showing client payments, business funds, payouts and total balance.">
               <div class="wallet-back"></div>
 
               <div class="wallet-card wallet-card--stripe">
                 <div class="wallet-card-inner">
-                  <div class="wallet-card-top"><span>Stripe</span><div class="wallet-chip"></div></div>
+                  <div class="wallet-card-top"><span>CLIENT PAYMENTS</span><div class="wallet-chip"></div></div>
                   <div class="wallet-card-bottom">
                     <div class="wallet-card-info"><span class="wallet-label">Holder</span><span class="wallet-value">ALEX SMITH</span></div>
                     <div class="wallet-card-number-wrapper"><span class="wallet-hidden-stars">**** 4242</span><span class="wallet-card-number">5524 9910 4242</span></div>
@@ -129,7 +125,7 @@
 
               <div class="wallet-card wallet-card--wise">
                 <div class="wallet-card-inner">
-                  <div class="wallet-card-top"><span>Wise</span><div class="wallet-chip"></div></div>
+                  <div class="wallet-card-top"><span>BUSINESS FUNDS</span><div class="wallet-chip"></div></div>
                   <div class="wallet-card-bottom">
                     <div class="wallet-card-info"><span class="wallet-label">Business</span><span class="wallet-value">STUDIO LLC</span></div>
                     <div class="wallet-card-number-wrapper"><span class="wallet-hidden-stars">**** 8810</span><span class="wallet-card-number">9012 4432 8810</span></div>
@@ -139,7 +135,7 @@
 
               <div class="wallet-card wallet-card--paypal">
                 <div class="wallet-card-inner">
-                  <div class="wallet-card-top"><span>Pay<b>Pal</b></span><div class="wallet-chip"></div></div>
+                  <div class="wallet-card-top"><span>PAYOUTS</span><div class="wallet-chip"></div></div>
                   <div class="wallet-card-bottom">
                     <div class="wallet-card-info"><span class="wallet-label">Email</span><span class="wallet-value">hello@work.com</span></div>
                     <div class="wallet-card-number-wrapper"><span class="wallet-hidden-stars">**** 0094</span><span class="wallet-card-number">3312 0045 0094</span></div>
@@ -210,6 +206,6 @@
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="js/home.js?v=20261202-3" defer></script>
+  <script src="js/home.js?v=20261202-4" defer></script>
 </body>
 </html>

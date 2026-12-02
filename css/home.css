@@ -37,29 +37,29 @@ MIT License, Copyright (c) csemszepp, Juanes200122 (Juan Esteban) */
   z-index: 1;
 }
 
-.home-hero { min-height: max(720px, 100svh); position: relative; overflow: hidden; display: flex; align-items: center; padding: 132px var(--page-gutter) 116px; background: #101110; }
+.home-hero { min-height: max(720px, 100svh); position: relative; overflow: hidden; display: flex; align-items: center; padding: 132px var(--page-gutter) 116px; background: #e5e6e3; }
 .hero-copy { position: relative; z-index: 1; width: 100%; max-width: 760px; padding-bottom: 16px; }
-.eyebrow, .intro-kicker { display: flex; align-items: center; gap: 11px; color: #c2c4bc; font: 10px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
+.eyebrow, .intro-kicker { display: flex; align-items: center; gap: 11px; color: #414743; font: 10px var(--font-mono); letter-spacing: .14em; text-transform: uppercase; }
 .eyebrow-dot { width: 7px; height: 7px; background: var(--color-accent); border-radius: 50%; box-shadow: 0 0 15px rgba(255,113,59,.75); }
 .home-hero h1 { margin: 29px 0 25px; max-width: 760px; font-size: clamp(56px, 7.8vw, 112px); line-height: .99; letter-spacing: -.085em; font-weight: 700; }
-.home-hero h1 span { color: #9da198; font-weight: 500; }
+.home-hero h1 span { color: #555d58; font-weight: 500; }
 .home-hero h1 em { color: var(--color-accent); font-style: normal; }
-.hero-description { max-width: 425px; margin: 0; color: #a6aaa1; font-size: 15px; line-height: 1.85; }
+.hero-description { max-width: 425px; margin: 0; color: #555d58; font-size: 15px; line-height: 1.85; }
 .hero-actions { display: flex; align-items: center; gap: 27px; margin-top: 35px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 22px; min-height: 52px; padding: 0 20px; border-radius: 4px; font-size: 12px; font-weight: 800; transition: transform .25s ease, background .25s ease, box-shadow .25s ease; }
 .button:hover { transform: translateY(-3px); }
-.button--primary { color: #17110e; background: var(--color-accent); box-shadow: 0 9px 30px rgba(255,113,59,.13); }
-.button--primary:hover { background: #ff8958; box-shadow: 0 12px 34px rgba(255,113,59,.24); }
+.button--primary { color: #f5f5f2; background: #292e2b; box-shadow: 0 9px 30px rgba(37,41,39,.13); }
+.button--primary:hover { background: #414743; box-shadow: 0 12px 34px rgba(37,41,39,.2); }
 .button--primary span { font-size: 17px; }
-.text-link { color: #e5e6df; font-size: 12px; font-weight: 700; }
+.text-link { color: #303633; font-size: 12px; font-weight: 700; }
 .text-link span { color: var(--color-accent); margin-left: 7px; transition: margin .2s ease; }
 .text-link:hover span { margin-left: 12px; }
-.hero-note { display: flex; align-items: center; gap: 12px; margin-top: 65px; color: #777d73; font: 9px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.hero-note { display: flex; align-items: center; gap: 12px; margin-top: 65px; color: #68706a; font: 9px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .note-line { width: 34px; height: 1px; background: var(--color-accent); }
-.hero-bottom { position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: 29px; display: flex; align-items: center; justify-content: space-between; color: #62685f; font: 8px var(--font-mono); letter-spacing: .13em; }
+.hero-bottom { position: absolute; left: var(--page-gutter); right: var(--page-gutter); bottom: 29px; display: flex; align-items: center; justify-content: space-between; color: #626a64; font: 8px var(--font-mono); letter-spacing: .13em; }
 .hero-bottom-center { display: flex; align-items: center; gap: 9px; }
 .hero-bottom-center i { width: 5px; height: 5px; border-radius: 50%; background: var(--color-accent); }
-.hero-bottom a { color: #b2b6ac; transition: color .2s ease; }
+.hero-bottom a { color: #414743; transition: color .2s ease; }
 .hero-bottom a:hover { color: var(--color-accent); }
 .hero-bottom a span { color: var(--color-accent); margin-left: 8px; }
 .home-intro { padding: 115px var(--page-gutter) 36px; background: #171a17; border-top: 1px solid rgba(255,255,255,.06); }

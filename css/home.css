@@ -773,3 +773,154 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   .floating-card,
   .floating-card-face::after { animation: none; }
 }
+
+
+/* December refinement: compact hero, visible card artwork, scroll-pinned feature wheel. */
+.home-hero {
+  min-height: clamp(620px, 84svh, 900px);
+  padding: 88px var(--page-gutter) 76px;
+}
+.home-hero h1 {
+  font-size: clamp(52px, 7.2vw, 92px);
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+.hero-description { max-width: 520px; font-size: 14px; }
+.hero-actions { margin-top: 24px; }
+.hero-note { margin-top: 24px; }
+.hero-bottom { bottom: 18px; }
+
+/* Warm, quiet canvas lets the metallic card stack read clearly. */
+.freelancer-statement {
+  min-height: clamp(560px, 76svh, 760px);
+  padding: 82px var(--page-gutter) 64px;
+  color: #202a34;
+  background:
+    radial-gradient(ellipse at 82% 48%, rgba(207,218,228,.52), transparent 38%),
+    linear-gradient(118deg, #f4f2ed 0%, #ebe9e3 55%, #f7f6f2 100%);
+}
+.freelancer-statement::before,
+.freelancer-statement::after { border-color: rgba(52,67,82,.08); }
+.freelancer-statement::before { box-shadow: 0 0 0 36px rgba(52,67,82,.025), 0 0 0 72px rgba(52,67,82,.018); }
+.statement-inner { width: min(58%, 760px); margin: 0; }
+.statement-kicker { color: #66727d; }
+.statement-kicker span { background: #718596; box-shadow: none; }
+.statement-inner h2 {
+  max-width: 760px;
+  margin: 24px 0 20px;
+  color: #26313b;
+  font-size: clamp(48px, 6.2vw, 82px);
+}
+.statement-inner h2 span { color: #748697; }
+.statement-inner > p:not(.statement-kicker) {
+  max-width: 480px;
+  color: #64717d;
+  font-size: 15px;
+}
+.statement-foot {
+  margin-top: 64px;
+  border-color: rgba(52,67,82,.16);
+  color: #7a858e;
+}
+.floating-card-scene {
+  z-index: 0;
+  top: 50%;
+  right: 3%;
+  width: min(48vw, 610px);
+  opacity: 1;
+  -webkit-mask-image: radial-gradient(ellipse, #000 60%, rgba(0,0,0,.9) 78%, transparent 100%);
+  mask-image: radial-gradient(ellipse, #000 60%, rgba(0,0,0,.9) 78%, transparent 100%);
+}
+.floating-card-stack { --stack-width: min(39vw, 460px); }
+.floating-card-face {
+  border-color: rgba(255,255,255,.34);
+  background:
+    repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px),
+    linear-gradient(145deg, #596675 0%, #202a36 54%, #39495a 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 28px 62px rgba(30,42,55,.28);
+}
+
+/* The four-point feature is a pinned chapter: scroll advances the dial, not the page. */
+.wallet-feature {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  padding: 76px var(--page-gutter);
+}
+.wallet-feature-inner {
+  width: 100%;
+  grid-template-columns: minmax(0,1.08fr) minmax(300px,.92fr);
+  gap: clamp(36px,6vw,88px);
+}
+.wallet-feature-copy > h2 { font-size: clamp(44px,5.2vw,68px); margin: 20px 0 14px; }
+.feature-intro { font-size: 14px; max-width: 460px; }
+.feature-wheel-stage { grid-template-columns: minmax(190px,220px) minmax(0,1fr); gap: 22px; margin-top: 30px; }
+.feature-wheel { width: min(100%,220px); }
+.wheel-point.is-active b {
+  color: #fff;
+  background: #354b60;
+  border-color: #354b60;
+  box-shadow: 0 8px 24px rgba(35,54,73,.2);
+  transform: scale(1.12);
+}
+.wheel-point.is-active small { color: #354b60; }
+.wheel-point b { transition: transform .35s ease, background .35s ease, color .35s ease; }
+.feature-step-copy { min-height: 130px; }
+.feature-step-copy h3 { font-size: clamp(18px,1.6vw,23px); }
+.wheel-hint { margin-top: 20px; }
+.wallet-demo-column { min-height: 360px; }
+.wallet-demo-column .app-container { min-height: 280px; }
+
+@media (max-width: 900px) {
+  .home-hero { min-height: 82svh; padding: 90px 24px 76px; }
+  .freelancer-statement { min-height: 620px; padding: 72px 24px 54px; }
+  .statement-inner { width: 68%; }
+  .floating-card-scene { right: -5%; width: 56vw; opacity: .9; }
+  .floating-card-stack { --stack-width: min(46vw,360px); }
+  .wallet-feature { padding: 64px 28px; }
+  .wallet-feature-inner { grid-template-columns: minmax(0,1fr) minmax(260px,.8fr); gap: 28px; }
+  .feature-wheel-stage { grid-template-columns: 180px minmax(0,1fr); gap: 14px; }
+  .feature-wheel { width: 180px; }
+  .wallet-demo-column { min-height: 300px; }
+}
+@media (max-width: 600px) {
+  .home-hero { min-height: 82svh; padding: 84px 20px 72px; }
+  .home-hero h1 { font-size: clamp(46px, 12vw, 68px); }
+  .hero-description { font-size: 13px; }
+  .hero-actions { gap: 12px; }
+  .freelancer-statement { min-height: 660px; padding: 64px 22px 48px; align-items: flex-start; }
+  .statement-inner { width: 100%; }
+  .statement-inner h2 { font-size: clamp(42px, 11vw, 60px); }
+  .statement-inner > p:not(.statement-kicker) { max-width: 92%; font-size: 13px; }
+  .statement-foot { margin-top: 36px; }
+  .floating-card-scene {
+    top: auto;
+    right: -6%;
+    bottom: -2%;
+    width: 92vw;
+    opacity: .88;
+    transform: none;
+  }
+  .floating-card-stack { --stack-width: min(66vw,300px); }
+  .floating-card-slot:nth-child(2) { transform: translateZ(30px); }
+  .floating-card-slot:nth-child(3) { transform: translateZ(60px); }
+  .floating-card-slot:nth-child(4) { transform: translateZ(90px); }
+  .floating-card-slot:nth-child(5) { transform: translateZ(120px); }
+  .wallet-feature { min-height: 100svh; padding: 48px 22px; }
+  .wallet-feature-inner { grid-template-columns: 1fr; gap: 18px; }
+  .wallet-feature-copy > h2 { font-size: 44px; }
+  .feature-wheel-stage { grid-template-columns: 150px minmax(0,1fr); gap: 12px; margin-top: 22px; }
+  .feature-wheel { width: 150px; }
+  .wheel-point { width: 60px; }
+  .wheel-point b { width: 32px; height: 32px; font-size: 9px; }
+  .wheel-point small { font-size: 6px; }
+  .wheel-core strong { font-size: 14px; }
+  .feature-step-copy h3 { font-size: 16px; }
+  .feature-step-copy p { font-size: 11px; }
+  .wallet-demo-column { display: none; }
+  .wheel-hint { margin-top: 12px; font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-card-stack, .floating-card, .floating-card-face::after { animation: none; }
+}

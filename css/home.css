@@ -12,9 +12,9 @@ MIT License, Copyright (c) csemszepp, Juanes200122 (Juan Esteban) */
   height: 100%;
   pointer-events: none;
   --s: 200px;
-  --c1: #414141;
-  --c2: #bebebe;
-  --c3: #ffffff;
+  --c1: #176bff;
+  --c2: #72c7ff;
+  --c3: #f4fbff;
   background:
     repeating-conic-gradient(
       from 30deg,
@@ -203,5 +203,188 @@ MIT License, Copyright (c) csemszepp, Juanes200122 (Juan Esteban) */
   }
   .hero-note {
     margin-top: 35px;
+  }
+}
+
+
+/* Bright glass finish for the geometric hero background */
+.home-hero {
+  background: #eaf5ff;
+  color: #102746;
+  isolation: isolate;
+}
+.home-hero-pattern {
+  --c1: #176bff;
+  --c2: #72c7ff;
+  --c3: #f4fbff;
+  opacity: .9;
+}
+.home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(255,255,255,.82), transparent 52%),
+    radial-gradient(ellipse at 15% 78%, rgba(91,190,255,.25), transparent 48%),
+    radial-gradient(ellipse at 88% 65%, rgba(104,142,255,.2), transparent 44%),
+    linear-gradient(135deg, rgba(255,255,255,.5), rgba(210,235,255,.22) 48%, rgba(255,255,255,.56));
+  backdrop-filter: blur(1.5px) saturate(1.3);
+  -webkit-backdrop-filter: blur(1.5px) saturate(1.3);
+}
+.home-hero .hero-copy,
+.home-hero .hero-bottom {
+  z-index: 2;
+}
+.home-hero {
+  justify-content: center;
+  text-align: center;
+  padding-top: 112px;
+  padding-bottom: 112px;
+}
+.hero-copy {
+  width: min(100%, 900px);
+  margin-inline: auto;
+  text-align: center;
+}
+.eyebrow,
+.hero-actions,
+.hero-note {
+  justify-content: center;
+}
+.eyebrow {
+  color: #16365e;
+  font-weight: 500;
+}
+.eyebrow-dot {
+  background: #ff784f;
+  box-shadow: 0 0 18px rgba(255,120,79,.65);
+}
+.home-hero h1 {
+  color: #102746;
+  max-width: 900px;
+  margin: 24px auto 22px;
+  font-size: clamp(54px, 8.5vw, 104px);
+  line-height: .98;
+  letter-spacing: -.075em;
+  text-wrap: balance;
+}
+.home-hero h1 em {
+  color: #075dff;
+  text-shadow: 0 5px 24px rgba(7,93,255,.15);
+}
+.hero-description {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #294969;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.hero-actions .button {
+  min-height: 54px;
+  padding-inline: 24px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.button--primary,
+.button--primary:hover {
+  color: #fff;
+  background: linear-gradient(155deg, #69c7ff 0%, #1678ff 42%, #0646d8 100%);
+  border: 1px solid rgba(255,255,255,.82);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.8),
+    inset 0 -3px 7px rgba(0,35,150,.3),
+    0 10px 24px rgba(13,91,230,.28),
+    0 2px 5px rgba(13,91,230,.16);
+}
+.button--secondary,
+.button--secondary:hover {
+  color: #0750c9;
+  background: linear-gradient(155deg, #ffffff 0%, #e5f4ff 48%, #b9e1ff 100%);
+  border: 1px solid rgba(255,255,255,.95);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,1),
+    inset 0 -3px 7px rgba(50,130,210,.12),
+    0 9px 22px rgba(30,105,190,.16);
+}
+.button--secondary span {
+  color: #075dff;
+}
+.button::before {
+  z-index: 1;
+  inset: 1px 2px 52%;
+  border-radius: 10px 10px 48% 48%;
+  background: linear-gradient(180deg, rgba(255,255,255,.62), rgba(255,255,255,0));
+}
+.button > span,
+.button {
+  text-shadow: 0 1px 0 rgba(0,0,0,.08);
+}
+.text-link {
+  color: #0750c9;
+}
+.hero-note {
+  color: #385878;
+  margin-top: 36px;
+  font-size: 10px;
+}
+.note-line {
+  background: #1678ff;
+}
+.hero-bottom {
+  left: 20px;
+  right: 20px;
+  bottom: 24px;
+  justify-content: center;
+  color: #294969;
+  text-align: center;
+}
+.hero-bottom-disclosure {
+  color: #294969;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  .home-hero {
+    min-height: 100svh;
+    padding: 105px 20px 88px;
+  }
+  .hero-copy {
+    max-width: 560px;
+  }
+  .home-hero h1 {
+    font-size: clamp(48px, 12.5vw, 76px);
+    line-height: 1;
+    margin-top: 22px;
+    margin-bottom: 20px;
+  }
+  .hero-description {
+    max-width: 430px;
+    font-size: 14px;
+    line-height: 1.75;
+  }
+  .hero-actions {
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 26px;
+  }
+  .hero-actions .button {
+    width: min(100%, 290px);
+  }
+  .hero-note {
+    margin-top: 28px;
+    line-height: 1.6;
+  }
+  .hero-bottom {
+    bottom: 18px;
+    left: 14px;
+    right: 14px;
+    font-size: 8px;
   }
 }

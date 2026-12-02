@@ -5,6 +5,7 @@
   const stepTitle = document.querySelector(".feature-step-copy h3");
   const stepText = document.querySelector(".feature-step-copy p");
   const progressPoints = Array.from(document.querySelectorAll(".feature-progress-point"));
+  const progressRail = document.querySelector(".feature-progress");
   const wallet = document.querySelector(".wallet");
 
   if (wallet) {
@@ -46,6 +47,7 @@
     stepCount.textContent = item.label;
     stepTitle.textContent = item.title;
     stepText.textContent = item.text;
+    if (progressRail) progressRail.style.setProperty("--progress", (next / 3 * 100) + "%");
     progressPoints.forEach((point, pointIndex) => {
       point.classList.toggle("is-active", pointIndex === next);
       point.classList.toggle("is-complete", pointIndex < next);

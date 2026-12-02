@@ -1579,3 +1579,23 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   .floating-card,.floating-card-face::after { animation:none !important; }
   .floating-card-stack { transition:none; }
 }
+
+
+/* Separate each floating card as an individual object, not a single rotating slab. */
+.floating-card-slot:nth-child(1) { transform:translateZ(0); }
+.floating-card-slot:nth-child(2) { transform:translateZ(85px); }
+.floating-card-slot:nth-child(3) { transform:translateZ(170px); }
+.floating-card-slot:nth-child(4) { transform:translateZ(255px); }
+.floating-card-slot:nth-child(5) { transform:translateZ(340px); }
+@media (max-width:900px) {
+  .floating-card-slot:nth-child(2) { transform:translateZ(62px); }
+  .floating-card-slot:nth-child(3) { transform:translateZ(124px); }
+  .floating-card-slot:nth-child(4) { transform:translateZ(186px); }
+  .floating-card-slot:nth-child(5) { transform:translateZ(248px); }
+}
+@media (max-width:600px) {
+  .floating-card-slot:nth-child(2) { transform:translateZ(56px); }
+  .floating-card-slot:nth-child(3) { transform:translateZ(112px); }
+  .floating-card-slot:nth-child(4) { transform:translateZ(168px); }
+  .floating-card-slot:nth-child(5) { transform:translateZ(224px); }
+}

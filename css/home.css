@@ -388,3 +388,82 @@ MIT License, Copyright (c) csemszepp, Juanes200122 (Juan Esteban) */
     font-size: 8px;
   }
 }
+
+
+/* Refined graphite typography and glossy grayscale CTAs */
+.home-hero h1 {
+  color: #343a40;
+}
+.home-hero h1 em {
+  color: #59636d;
+  text-shadow: 0 5px 22px rgba(45,55,65,.14);
+}
+.hero-description {
+  color: #46515c;
+}
+.eyebrow {
+  color: #46515c;
+}
+.hero-note,
+.hero-bottom-disclosure {
+  color: #53606b;
+}
+
+/* Keep blue as a restrained highlight for key details */
+.eyebrow-dot,
+.note-line {
+  background: #176bff;
+  box-shadow: 0 0 16px rgba(23,107,255,.38);
+}
+.button--primary,
+.button--primary:hover {
+  color: #fff;
+  background: linear-gradient(155deg, #89939d 0%, #515b65 42%, #303840 100%);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.88),
+    inset 0 -3px 7px rgba(15,22,29,.32),
+    0 10px 25px rgba(35,45,55,.24),
+    0 2px 5px rgba(35,45,55,.14);
+}
+.button--primary:hover {
+  background: linear-gradient(155deg, #a0aab4 0%, #626d78 42%, #3a444e 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,.95),
+    inset 0 -3px 7px rgba(15,22,29,.28),
+    0 13px 29px rgba(35,45,55,.28);
+}
+.button--secondary,
+.button--secondary:hover {
+  color: #3c4650;
+  background: linear-gradient(155deg, #ffffff 0%, #edf0f3 48%, #cbd2d9 100%);
+  border: 1px solid rgba(255,255,255,.98);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,1),
+    inset 0 -3px 7px rgba(70,82,94,.16),
+    0 9px 22px rgba(35,45,55,.16);
+}
+.button--secondary:hover {
+  background: linear-gradient(155deg, #ffffff 0%, #f5f7f9 48%, #d7dde3 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,1),
+    inset 0 -3px 7px rgba(70,82,94,.13),
+    0 12px 26px rgba(35,45,55,.2);
+}
+.button--secondary span {
+  color: #176bff;
+}
+.button::before {
+  z-index: 1;
+  inset: 1px 2px 54%;
+  border-radius: 10px 10px 48% 48%;
+  background: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,255,255,0));
+  pointer-events: none;
+}
+.button {
+  text-shadow: 0 1px 0 rgba(0,0,0,.08);
+}
+.button > span {
+  position: relative;
+  z-index: 2;
+}

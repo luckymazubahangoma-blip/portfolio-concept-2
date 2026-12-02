@@ -1,3 +1,31 @@
+/* From Uiverse.io by chase2k25 - https://uiverse.io/chase2k25/rare-bear-68
+   MIT License, Copyright (c) chase2k25 (chandu.exe) */
+.hero-pattern-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, #232526 0, #232526 60px, rgba(35,37,38,.6) 70px, #414345 130px);
+  opacity: .28;
+}
+.hero-cube-pattern {
+  position: absolute;
+  width: 160%;
+  height: 160%;
+  left: -30%;
+  top: -20%;
+  background: transparent;
+  opacity: .72;
+  animation: hero-cube-move 18s linear infinite alternate;
+}
+@keyframes hero-cube-move {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-12%) scale(1.02) rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cube-pattern { animation: none; }
+}
 .home-hero { min-height: min(860px, 100svh); min-height: max(720px, 100svh); position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, .92fr) minmax(460px, 1.08fr); align-items: center; padding: 132px var(--page-gutter) 116px; background: radial-gradient(ellipse at 73% 45%, rgba(255,113,59,.075), transparent 34%), #101110; }
 .hero-grid { position: absolute; inset: 0; z-index: -2; opacity: .18; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 76px 76px; mask-image: linear-gradient(90deg, transparent, #000 48%, #000); }
 .hero-glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(2px); pointer-events: none; }

@@ -1267,3 +1267,84 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   .floating-card-slot:nth-child(4) { transform: translateZ(90px); }
   .floating-card-slot:nth-child(5) { transform: translateZ(120px); }
 }
+
+
+/* Refined 3D deck inspired by the supplied titanium card interaction. */
+.floating-card-scene {
+  perspective: 1400px;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+.floating-card-stack {
+  transform-style: preserve-3d;
+  animation: floating-deck-tilt 12s ease-in-out infinite alternate !important;
+  filter: drop-shadow(0 28px 30px rgba(8,13,20,.24));
+}
+@keyframes floating-deck-tilt {
+  0% { transform: translateY(-4%) rotateX(55deg) rotateY(-4deg) rotateZ(-23deg); }
+  50% { transform: translateY(-7%) rotateX(60deg) rotateY(3deg) rotateZ(-20deg); }
+  100% { transform: translateY(-3%) rotateX(56deg) rotateY(-2deg) rotateZ(-25deg); }
+}
+.floating-card-slot { transform-style: preserve-3d; }
+.floating-card {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+.floating-card::before {
+  inset: 0;
+  border: 1px solid rgba(226,233,241,.72);
+  background: linear-gradient(90deg,#4b5662 0%,#aab4bf 18%,#303a46 48%,#8b97a4 78%,#252e38 100%);
+  box-shadow: 0 16px 28px rgba(7,12,20,.4);
+}
+.floating-card-face {
+  backface-visibility: hidden;
+  background:
+    radial-gradient(ellipse at 16% 8%,rgba(255,255,255,.34),transparent 30%),
+    linear-gradient(135deg,#353e49 0%,#111820 48%,#252f3a 76%,#080c12 100%) !important;
+  border: 1px solid rgba(255,255,255,.62) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.78),
+    inset 0 -2px 5px rgba(0,0,0,.7),
+    inset 0 0 24px rgba(255,255,255,.12),
+    0 24px 46px rgba(0,0,0,.32) !important;
+}
+.floating-card-face::before {
+  background:
+    linear-gradient(145deg,rgba(255,255,255,.3),transparent 25%,transparent 68%,rgba(255,255,255,.12)),
+    radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.16),transparent 38%);
+}
+.floating-card-face::after {
+  background: linear-gradient(112deg,transparent 28%,rgba(255,255,255,.04) 40%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.08) 59%,transparent 72%) !important;
+  animation-duration: 7s !important;
+}
+@media (max-width: 600px) {
+  .floating-card-stack { animation-duration: 14s !important; }
+}
+
+/* Wallet reveal now runs on its own; no hover or click is required. */
+.wallet::after { content: none !important; }
+.wallet.wallet-is-focused { transform: translateY(-5px); }
+.wallet.wallet-is-focused .wallet-eye-wrap { opacity: 1; }
+.wallet.wallet-is-focused .wallet-card--stripe { transform: translateY(-75px) rotate(-3deg); }
+.wallet.wallet-is-focused .wallet-card--wise { transform: translateY(-45px) rotate(2deg); }
+.wallet.wallet-is-focused .wallet-card--paypal { transform: translateY(-10px); }
+.wallet.wallet-is-focused .wallet-card--stripe .wallet-hidden-stars,
+.wallet.wallet-is-focused .wallet-card--wise .wallet-hidden-stars,
+.wallet.wallet-is-focused .wallet-card--paypal .wallet-hidden-stars { display: none; }
+.wallet.wallet-is-focused .wallet-card--stripe .wallet-card-number,
+.wallet.wallet-is-focused .wallet-card--wise .wallet-card-number,
+.wallet.wallet-is-focused .wallet-card--paypal .wallet-card-number { display: block; }
+.wallet.wallet-is-focused .wallet-balance-stars { opacity: 0; }
+.wallet.wallet-is-focused .wallet-balance-real { opacity: 1; transform: translate(-50%,0); }
+.wallet.wallet-is-focused .wallet-eye--slash { opacity: 0; transform: scale(.5); }
+.wallet.wallet-is-focused .wallet-eye--open { opacity: 1; transform: scale(1.1); }
+@media (max-width: 600px) {
+  .wallet-demo-column { display: flex; min-height: 310px; }
+  .wallet-demo-column .app-container { min-height: 270px; }
+  .wallet { transform: scale(.82); transform-origin: center; }
+  .wallet.wallet-is-focused { transform: scale(.82) translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-card-stack { animation: none !important; }
+  .wallet.wallet-is-focused { transform: none; }
+}

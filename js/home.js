@@ -57,17 +57,43 @@
   setStep(0);
   if (reducedMotion) return;
 
-  // The section stays in normal document flow. Scrolling through it updates
-  // the active point; there is no pinning, wheel rotation or forced scroll.
+  // Hold the feature section in place while the reader moves through all four points.
+  // The pinned sequence releases only after the fourth explanation has had its scroll interval.
   ScrollTrigger.create({
     trigger: featureSection,
-    start: "top 72%",
-    end: "bottom 38%",
-    scrub: false,
+    start: "top top",
+    end: () => "+=" + Math.max(1200, window.innerHeight * 1.65),
+    pin: true,
+    pinSpacing: true,
+    anticipatePin: 1,
+    invalidateOnRefresh: true,
     onUpdate: (self) => setStep(Math.min(3, Math.floor(self.progress * 4))),
     onLeave: () => setStep(3),
-    onEnterBack: () => setStep(0),
+    onEnterBack: () => setStep(3),
     onLeaveBack: () => setStep(0)
   });
+
+  // Keep the reference deck's pointer tilt, while allowing touch users to see the
+  // same composed perspective without requiring interaction.
+  const floatingStack = document.querySelector(".floating-card-stack");
+  if (floatingStack && !reducedMotion) {
+    let tiltFrame = null;
+    const tilt = (x, y) => {
+      floatingStack.style.setProperty("--rz", ((x / window.innerWidth - .5) * 14) + "deg");
+      floatingStack.style.setProperty("--rx", (-(y / window.innerHeight - .5) * 10) + "deg");
+    };
+    window.addEventListener("pointermove", (event) => {
+      if (tiltFrame) return;
+      tiltFrame = window.requestAnimationFrame(() => {
+        tilt(event.clientX, event.clientY);
+        tiltFrame = null;
+      });
+    }, { passive: true });
+    window.addEventListener("pointerleave", () => {
+      floatingStack.style.setProperty("--rx", "0deg");
+      floatingStack.style.setProperty("--rz", "0deg");
+    });
+  }
+
   window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
 })();

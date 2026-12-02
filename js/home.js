@@ -7,6 +7,7 @@
   const progressPoints = Array.from(document.querySelectorAll(".feature-progress-point"));
   const progressRail = document.querySelector(".feature-progress");
   const wallet = document.querySelector(".wallet");
+  const closingOverview = document.querySelector(".closing-overview");
 
   if (wallet) {
     const walletMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -59,10 +60,17 @@
 
   // Hold the feature section in place while the reader moves through all four points.
   // The pinned sequence releases only after the fourth explanation has had its scroll interval.
+  const pinDistance = () => Math.max(1200, window.innerHeight * 1.65);
+  const syncClosingOverlap = () => {
+    if (closingOverview) closingOverview.style.marginTop = (0 - pinDistance() - 54) + "px";
+  };
+  syncClosingOverlap();
+  window.addEventListener("resize", syncClosingOverlap, { passive: true });
+
   ScrollTrigger.create({
     trigger: featureSection,
     start: "top top",
-    end: () => "+=" + Math.max(1200, window.innerHeight * 1.65),
+    end: () => "+=" + pinDistance(),
     pin: true,
     pinSpacing: true,
     anticipatePin: 1,
@@ -95,5 +103,5 @@
     });
   }
 
-  window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+  window.addEventListener("load", () => { syncClosingOverlap(); ScrollTrigger.refresh(); }, { once: true });
 })();

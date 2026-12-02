@@ -10,13 +10,30 @@
   const points = Array.from(document.querySelectorAll(".wheel-point"));
 
   if (wallet) {
+    const walletMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let walletCycle;
+    const showWallet = (visible) => wallet.classList.toggle("wallet-is-focused", visible);
+
+    if (walletMotionPreference.matches) {
+      // Keep the useful balance visible without running automatic motion.
+      showWallet(true);
+    } else {
+      // Cycle between the tucked-away cards and the revealed balance automatically.
+      showWallet(false);
+      walletCycle = window.setInterval(() => {
+        showWallet(!wallet.classList.contains("wallet-is-focused"));
+      }, 3600);
+    }
+
     wallet.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        wallet.classList.toggle("wallet-is-focused");
+        showWallet(!wallet.classList.contains("wallet-is-focused"));
       }
     });
-    wallet.addEventListener("blur", () => wallet.classList.remove("wallet-is-focused"));
+    wallet.addEventListener("blur", () => {
+      if (!walletMotionPreference.matches) showWallet(false);
+    });
   }
 
   const steps = [

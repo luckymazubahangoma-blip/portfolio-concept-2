@@ -653,8 +653,12 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  transform: translateZ(calc(var(--card-index) * var(--stack-width) * .17));
 }
+.floating-card-slot:nth-child(1) { transform: translateZ(0); }
+.floating-card-slot:nth-child(2) { transform: translateZ(48px); }
+.floating-card-slot:nth-child(3) { transform: translateZ(96px); }
+.floating-card-slot:nth-child(4) { transform: translateZ(144px); }
+.floating-card-slot:nth-child(5) { transform: translateZ(192px); }
 .floating-card {
   position: absolute;
   inset: 0;
@@ -712,7 +716,7 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   position: absolute;
   bottom: 24%;
   left: 7%;
-  font: 500 calc(var(--stack-width) * .052) ui-monospace, monospace;
+  font: 500 clamp(12px, 1.75vw, 19px) ui-monospace, monospace;
   letter-spacing: .14em;
   color: #e7edf6;
   text-shadow: 0 1px 0 #000, 0 -1px 0 rgba(255,255,255,.15);
@@ -725,7 +729,7 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   display: flex;
   justify-content: space-between;
   color: #aebaca;
-  font: 500 calc(var(--stack-width) * .033) var(--font-mono);
+  font: 500 clamp(7px, .95vw, 12px) var(--font-mono);
   letter-spacing: .12em;
   text-transform: uppercase;
 }
@@ -751,10 +755,18 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
     transform: none;
   }
   .floating-card-stack { --stack-width: min(60vw, 340px); }
+  .floating-card-slot:nth-child(2) { transform: translateZ(38px); }
+  .floating-card-slot:nth-child(3) { transform: translateZ(76px); }
+  .floating-card-slot:nth-child(4) { transform: translateZ(114px); }
+  .floating-card-slot:nth-child(5) { transform: translateZ(152px); }
 }
 @media (max-width: 600px) {
   .floating-card-scene { right: -20%; bottom: -2%; width: 100vw; opacity: .22; }
   .floating-card-stack { --stack-width: min(70vw, 290px); }
+  .floating-card-slot:nth-child(2) { transform: translateZ(30px); }
+  .floating-card-slot:nth-child(3) { transform: translateZ(60px); }
+  .floating-card-slot:nth-child(4) { transform: translateZ(90px); }
+  .floating-card-slot:nth-child(5) { transform: translateZ(120px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .floating-card-stack,

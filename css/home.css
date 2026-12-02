@@ -1551,7 +1551,7 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
 .closing-overview {
   position:relative;
   z-index:4;
-  margin-top:clamp(-100px,-8vw,-64px);
+  margin-top:-100svh;
   border-radius:clamp(22px,3vw,38px) clamp(22px,3vw,38px) 0 0;
 }
 @media (max-width:900px) {
@@ -1564,6 +1564,7 @@ MIT License, Copyright (c) byllzz (Bilal Malik) */
   .floating-card-slot:nth-child(5) { transform:translateZ(120px); }
 }
 @media (max-width:600px) {
+  .closing-overview { margin-top:-78svh; }
   .freelancer-statement { min-height:760px; padding:62px 22px 320px; }
   .statement-inner { width:100%; }
   .floating-card-scene { top:auto !important;right:-8% !important;bottom:-85px !important;width:100vw !important;height:360px !important;transform:none !important; }
